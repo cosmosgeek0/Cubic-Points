@@ -1,0 +1,236 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array,geometry,hyperref,microtype}
+\geometry{margin=25mm}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newtheorem{proposition}{Proposition}
+\title{Explicit Two-Descent and 11-Adic Certificates\\for a Genus-Three Discriminant Curve}
+\author{\texttt{admin@cosmosgeek.org}\\\texttt{b321014@iiit-bh.ac.in}}
+\date{11 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We record exact, reproducible arithmetic for the genus-three curve $w^2=-3F(t)$, where $F$ is the septic polynomial specified below. A maximal integral basis of a septic field, a full-rank matrix of principal-ideal relations modulo two, ten independent $S$-unit squareclasses, and a dyadic squareclass filter give four surviving global masks. Two first-order Jacobian logarithms modulo $11$ and a finite reduction character give a candidate five-disk Chabauty stopping certificate. We distinguish the verified finite calculations from the local Selmer and global Mordell--Weil interpretations needed to establish the complete rational-point list. The arithmetic is supplied independently of the wider cubic-field classification in which it arose.
+\end{abstract}
+
+\section{The curve, scope, and correction history}
+Put
+\begin{align*}
+F(t)&=2t^7-27t^6+78t^5-179t^4+240t^3-192t^2+72t-12,\\
+G(t)&=-3F(t),\qquad C:\ w^2=G(t),\qquad J=\Jac(C).
+\end{align*}
+Here and throughout $C$ denotes the smooth projective model. The polynomial is squarefree and has degree seven; thus $C$ has genus three and one rational point $\infty$ over infinity. The known points and associated classes are
+\begin{equation}\label{known}
+\infty,\ (0,\pm6),\ (4,\pm306),\qquad
+A=[(0,6)-\infty],\quad B=[(4,306)-\infty].
+\end{equation}
+The two finite coordinates satisfy $G(0)=36$ and $G(4)=93636=306^2$.
+
+This is the sign-discriminant curve attached in the source to the cubic pencil
+\[
+ -2t x^3-2x^2+(t^2-2)x-t^2+2t-2=0
+\]
+on $y^2=x^6-1$. Direct cubic discriminant expansion gives $4F(t)$ (also checked in the companion branch script); the quadratic resolvent $\Q(\sqrt{-3})$ leads to $w^2=-3F(t)$. The initial source checkpoint reduced the pure-cubic field problem to three radicands, $17,6749,114733$, after treating other pencils and the field of radicand $397$. It explicitly left this genus-three sign curve unresolved. A later section, ``Closing the pure cubic case on $C_6$,'' claimed the five points in (\ref{known}) were complete, using the arithmetic presented here. The first publication-recovery note withheld the claim pending replay of the rank and logarithm computations. The subsequent certificate supplement reproduced both computations but retained the local Selmer proof obligation. We preserve that distinction. The earlier checkpoint is not a theorem about this curve's complete rational-point list, and no complete classification of cubic points or arithmetic transfer theorem is asserted here.
+
+The source is the dated \texttt{curves-source.txt} extract (sections ``Arithmetic remaining in the F pencil'' and ``Closing the pure cubic case on $C_6$,'' especially file lines 596--629), and its subsequent \texttt{certificate-supplement.zip}. All numerical inputs below are from that record. The accompanying code is a deterministic exact replay, not a new point search. The scope is a numerical certificate and a conditional stopping argument. No priority claim is made.
+
+\section{The integral descent algebra}
+\subsection{Monic model and maximal order}
+The change $X=-6t$, $Y=216w$ gives
+\[
+Y^2=f(X)=X^7+81X^6+1404X^5+19332X^4+155520X^3
+  +746496X^2+1679616X+1679616.
+\]
+In particular $f(-6t)=6^6G(t)$. Work in $L=\Q(z)$ with
+\[
+P(z)=z^7+z^6-18z^4-64z-64=0.
+\]
+The following matrix, divided by $144$, gives the rows of a basis $(b_1,\ldots,b_7)$ in ascending powers of $z$:
+\[
+144\,\mathcal B=\begin{pmatrix}
+-144&0&0&0&0&0&0\\
+-352&-120&96&-60&0&0&4\\
+-16&-120&-60&48&6&0&-2\\
+-208&24&96&-60&0&0&4\\
+-160&-72&180&-84&-6&-6&4\\
+-64&192&48&-18&-12&-3&1\\
+-608&-192&120&-198&0&3&11
+\end{pmatrix}.
+\]
+Coordinates of elements below are in this ordered basis. Thus $1=(-1,0,0,0,0,0,0)$, a convention important for replay. The branch element is
+\[
+\Theta=(6,0,0,-12,0,3,3).
+\]
+For a vector $v$ write $M(v)$ for the matrix of multiplication by $\sum_i v_i b_i$, acting on columns. To construct its $j$th column, multiply the corresponding two polynomials in $z$, take the remainder modulo $P$, and solve for coordinates with $\mathcal B^T$. All 49 products of basis elements have integral coordinates. The characteristic polynomial of $M(\Theta)$ is precisely $f(X)$. The determinant of the trace pairing is
+\[
+\operatorname{disc}(\mathcal B)=-559789056=-2^{10}3^4\cdot17\cdot397.
+\]
+The polynomial $P$ is irreducible; the monic branch polynomial is irreducible as well (the latter also follows from irreducibility of $G$ in the replay). Both $17$ and $397$ occur to exponent one in the basis discriminant, so only $2$ and $3$ can divide the index in the maximal order. Test every nonzero vector $v\in\{0,\ldots,p-1\}^7$ at $p=2,3$. Integrality of $v/p$ requires the $k$th characteristic coefficient of $M(v)$ to be divisible by $p^k$, $1\le k\le7$. The norm test alone leaves 12 candidates at $2$ and 14 at $3$; none passes every coefficient. A larger order of index divisible by $p$ would contain such an integral coset. This certifies $\mathcal B$ as an integral basis.
+
+\subsection{Class group modulo two}
+The polynomial $P$ has exactly one real root by exact real-root counting, giving signature $(1,3)$; the Minkowski bound $(4/\pi)^3 7!\sqrt{|\operatorname{disc}(L)|}/7^7$ is less than $299$. There are 62 prime ideals of norm at most $298$. For $p\ge5$ use the factors of $P$ modulo $p$ with residue degree $d$ such that $p^d\le298$. The denominators of $\mathcal B$ are units there. At $2$ and $3$ use the following rows, representing residue homomorphisms in the integral basis:
+\[
+\begin{array}{c|rrrrrrr}
+2&1&0&1&1&0&0&0\\
+ &1&1&0&0&0&1&1\\
+ &1&1&1&1&1&0&1\\ \midrule
+3&2&0&0&2&0&0&2\\
+ &2&1&2&1&2&2&1\\
+ &2&2&1&1&1&0&1
+\end{array}
+\]
+Each map sends $1$ to $1$ and is multiplicative on all products of basis vectors. The third Frobenius iterate on the residue algebra has rank three at both primes. This verifies that these are all the residue-field maps, each with residue degree one.
+
+Enumerate $v\in\{-2,-1,0,1,2\}^7$ in lexicographic order (indices start at one). Compute $n=|\det M(v)|$, retaining nonzero norms supported on rational primes $\le298$ with $p^{\ord_p n}\le298$ for $p>3$. For each dividing prime, keep a relation only if exactly one listed residue map (one residue-factor kernel at $p\ge5$) kills $v$. The corresponding ideal exponent is $\ord_p(n)/d$; other ideal exponents over that prime vanish. Reduce the relation vector modulo two. Gaussian elimination reaches rank 62 at index 6283, vector
+\[
+(-2,0,-2,-2,-1,-1,0),\quad n=1578,
+\]
+whose parity mask in the replay's ideal numbering is $2251799813685281$. The 62 independent rows and indexed prime ideals are in \texttt{class-relations.json}; their generation uses exact integer determinants. Thus every Minkowski generator is killed in the class group modulo two. The class group has odd order. The ideal enumeration and relations do not require a conjectural class-number bound.
+
+\section{Global classes and dyadic restriction}
+\subsection{Ten global generators}
+For $S$ the six primes above $2,3$, the squareclasses of elements of $L^\times$ with even valuations outside $S$ are represented by $S$-units: oddness of the class group removes the ideal-class obstruction. The dimension of the $S$-unit group modulo squares is ten, from Dirichlet's theorem ($1+3-1+6$ free generators and the sign). The original data specify ten representatives $g_j$ whose first three coordinates are $(-1,-1,-1)$; the remaining four are in Table~\ref{units}. Norms are signed. The nonsquare residue character is encoded by one, with $g_1$ in the lowest bit.
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{r rrrr r r}
+\toprule
+$j$ &\multicolumn{4}{c}{Trailing coordinates}&$\Nm(g_j)$&$(p,z\bmod p)$ / mask\\
+\midrule
+1&-1&-1&-1&1&-432&$(17,-3)$ / 797\\
+2&-1&-1&0&-1&648&$(29,-4)$ / 127\\
+3&-1&-1&0&0&8&$(41,-3)$ / 705\\
+4&-1&-1&0&1&-6&$(67,-38)$ / 782\\
+5&-1&-1&1&1&-2304&$(71,-45)$ / 747\\
+6&-1&0&-1&-1&324&$(73,-66)$ / 624\\
+7&-1&0&0&0&-648&$(79,-70)$ / 104\\
+8&-1&1&-1&-1&-31104&$(83,-17)$ / 285\\
+9&0&-1&-1&1&432&$(101,-41)$ / 1007\\
+10&0&-1&0&0&768&$(101,-87)$ / 763\\
+\bottomrule
+\end{tabular}
+\caption{Exact global squareclass data. The last column lists the ten character tests (rows on \emph{all} ten generators), in order; it does not give the character of just the generator on the same row.}\label{units}
+\end{table}
+To verify a character row, evaluate $P$ at its indicated residue root, evaluate each $g_j$ there and take its quadratic character. All ten values are nonzero for each test. The ten masks in the last column give an invertible binary matrix. Hence the ten classes form a basis. Among the $2^{10}=1024$ products $\prod_j g_j^{m_j}$, exactly 128 have square norm in $\Q$. For example mask 11 is $g_1g_2g_4$, with norm $(-432)(648)(-6)=1296^2$.
+
+\subsection{Local squareclass computation at 2}
+Use the three uniformizers (in the order of the three residue maps at $2$):
+\begin{align*}
+\pi_1&=(-1,-1,-1,0,-1,0,-1),&\Nm(\pi_1)&=6926,\\
+\pi_2&=(-1,-1,0,0,-1,0,0),&\Nm(\pi_2)&=2446,\\
+\pi_3&=(-1,-1,-1,-1,-1,0,1),&\Nm(\pi_3)&=-6.
+\end{align*}
+Each has exactly one factor of two in its norm, and vanishes at just its designated prime. Divide an element by the corresponding uniformizer until its residue is nonzero at each prime. Record the valuation parities. The resulting unit is reduced in $\mathcal O_L/8\mathcal O_L$. To test its squareclass, form the set of residues of $u^2$ for $u\in\mathcal O_L/4\mathcal O_L$ that are units at the three primes, using the multiplication table from Section 2. There are 256 distinct such squares modulo 8. Congruence to one of them suffices for a unit to be a square in the dyadic product algebra, by Hensel's inequality. Cosets under these squares, together with the three parity bits, give a finite representation for local squareclasses.
+
+Five explicit dyadic points are supplied by the following parameters. In each case the displayed odd unit of $G(t)$ is $1$ modulo 8, so a square root exists in $\Q_2$.
+\[
+\begin{array}{c|rrrrr}
+t&0&4&-62&-58&35/2\\\midrule
+\ord_2G(t)&2&2&2&2&-2\\
+2^{-\ord_2G(t)}G(t)\bmod 8&1&1&1&1&1
+\end{array}
+\]
+For the odd-degree model the descent representative at a nonbranch finite point is $X-\Theta=-6t-\Theta$. The five corresponding local classes are independent: their span has size $32$. Let the first parameter be the least-significant bit. The finite computation compares each square-norm global mask to this local span. Its entire surviving table is
+\[
+\begin{array}{r|r|l}
+\text{global mask}&\text{local mask}&\text{local class}\\\midrule
+0&0&1\\
+11&3&(-\Theta)(-24-\Theta)\\
+247&2&-24-\Theta\\
+252&1&-\Theta
+\end{array}
+\]
+Here multiplication is in the local squareclass group. In particular $11\mathbin{\mathrm{xor}}247=252$. This is an exact four-element intersection of the specified global square-norm group with the specified local span. It is not an independently computed full Selmer group.
+
+\subsection{What is needed to infer the rank}
+The standard odd-degree hyperelliptic descent injection is the one in Stoll \cite{stoll}. The irreducible branch polynomial implies $J(\Q)[2]=0$. The two known classes $A,B$ give independent dyadic images, hence independent classes modulo two under the descent map. This provides the lower rank bound two using the standard injection. At $2$ the local dimension formula is $g+\dim_{\F_2}J(\Q_2)[2]=3+(3-1)=5$ when the three local branch factors correspond to the three primes of $L$ above two. With the usual identification of the Kummer image, the 32-element span from actual local points exhausts it. The arithmetic upper bound then requires that \emph{every} global Selmer class have even prime-ideal valuations outside $2,3$, not just those arising from the displayed points.
+
+For clarity, the source's proposed justification uses unramifiedness at good odd primes and the double-root cluster at each of $17,397$. The branch discriminant is of absolute value $2^{18}3^{18}17^3 397^3$. At $17$ and $397$ the replay gives, up to leading constants,
+\begin{align*}
+G(t)\bmod17&\sim(t-4)^2(t^5+3t^4-4t^3-8t^2+t+6),\\
+G(t)\bmod397&\sim(t+35)(t+159)^2(t^4-168t^3-94t^2+93t-61).
+\end{align*}
+Only the one double-root cluster could contribute an odd valuation, according to the recorded local descent argument; its associated ramified prime has residue degree one, and the rational square-norm condition would then eliminate this valuation. The complete justification must handle all local Kummer classes, including divisor representatives over extensions and evaluations at branch points. The factorization alone does not prove that assertion. The original later rank claim used it; the replay verified the factorizations and discriminants but did not independently prove the full local Selmer restriction. We retain it as an explicit outstanding proof obligation, rather than treating the surviving four masks as a certified Selmer rank.
+
+If those descent restrictions and identifications hold, the four masks bound $\dim J(\Q)/2J(\Q)$ by two. The two independent images then give rank two, and $A,B$ generate an odd-index subgroup modulo torsion. No assumption of finiteness of the Tate--Shafarevich group is required for such a bound.
+
+\section{An explicit logarithm calculation at 11}
+The discriminant computation gives good reduction at 11. The entire calculation below takes place in
+\[
+R=(\Z/121\Z)[i]/(i^2+1),
+\]
+the unramified quadratic ring modulo $11^2$. All inverses used in the replay have unit denominators. Initialize an auxiliary reduced degree-three divisor with the three points
+\[
+(5+3i,6+95i),\quad (10+i,81+62i),\quad(2,53i).
+\]
+These satisfy $w^2=G(t)$ modulo 121. Let $U(t)=\prod_r(t-r)$ be their monic cubic and let $V(t)$ be the degree-at-most-two polynomial interpolating their ordinates. The initial ascending coefficients of $U$ are
+\[
+(27+51i,\ 77+43i,\ 104+117i,\ 1).
+\]
+For an addition by a point $(a,b)$, use the interpolation polynomial and residual divisor
+\begin{equation}\label{rec}
+Q=V+U\frac{b-V(a)}{U(a)},\qquad
+U_{\rm new}=\frac{G-Q^2}{-6U(t)(t-a)},\qquad
+V_{\rm new}=-Q\bmod U_{\rm new}.
+\end{equation}
+The leading coefficient $-6$ is that of $G$. This is the usual divisor addition by intersecting the curve with $w=Q(t)$: the seven finite intersections consist of the old three, the added point, and the residual three. The hyperelliptic involution changes the sign of the residual divisor class. In this run the quotient is exactly monic cubic, and all divisions have zero remainder. The code checks the divisor condition $V_{\rm new}^2\equiv G\pmod{U_{\rm new}}$ at each step.
+
+Run two chains separately from the same auxiliary divisor. The results are:
+\begin{center}\small
+\begin{tabular}{c c l}
+\toprule
+Added class&Steps&Final lower coefficients of $U$ (ascending)\\\midrule
+$A$&58&$71+106i,\ 43i,\ 49+95i$\\
+$B$&87&$93+117i,\ 22+54i,\ 49+40i$\\\bottomrule
+\end{tabular}
+\end{center}
+Both $U$ and $V$ return to their initial reductions modulo 11. Thus the corresponding group differences reduce to zero. For each initial point $(r,s)$ the displacement modulo 121 of the corresponding root is
+\[
+\Delta r=-\frac{U_{\rm final}(r)}{U'_{\rm initial}(r)}.
+\]
+This is the first-order Hensel equation, since $\Delta r$ is a multiple of 11. A basis of regular differentials is $\omega_k=t^k\,dt/(2w)$, $k=0,1,2$. The normalized first-order logarithms, obtained by summing $\Delta r\,r^k/(2s)$ and dividing by 11, are
+\[
+\begin{array}{c|ccc}
+&\omega_0&\omega_1&\omega_2\\\midrule
+58A&10&10&1\\
+87B&9&3&2
+\end{array}\pmod{11}.
+\]
+All imaginary components in these sums vanish modulo 121. The two rows have rank two, and their common kernel over $\F_{11}$ is spanned by $(1,0,1)$. The candidate reduction of an annihilating differential is therefore
+\begin{equation}\label{annih}
+\bar\omega=(1+t^2)\,\frac{dt}{2w}.
+\end{equation}
+For example the two dot products are $10+1$ and $9+2$, both zero modulo 11; the first two columns have determinant $-60\not\equiv0\pmod{11}$. These numerical logarithms and the kernel are independently replayable without an analytic Coleman integration package.
+
+\section{The stopping argument, conditional on the rank bound}
+Over $\F_{11}$ the only affine residue values of $t$ are $0,4,6,8$, each with two nonzero ordinates. The additional point is infinity. The polynomial $t^2+9t+4$ is a simple irreducible factor of $G$ modulo 11; the other two factors (up to the leading scalar) are $t^2-5t+2$ and $t^3-t^2+5t+2$. The reduction descent character specified by this quadratic factor is given on the finite point classes relative to infinity by the quadratic character of its value. Its table is
+\[
+\begin{array}{c|rrrr}
+t&0&4&6&8\\\midrule
+(t^2+9t+4)\bmod 11&4&1&6&8\\
+\text{square?}&\text{yes}&\text{yes}&\text{no}&\text{no}
+\end{array}
+\]
+This character is trivial on $A,B$ and on the origin. To use it globally, interpret it as the usual reduction Kummer character on $J(\F_{11})$. There is no rational two-torsion; the torsion subgroup of $J(\Q)$ has odd order. Thus, if $A,B$ have odd index modulo torsion, a homomorphism to the order-two character group vanishes on all rational classes. The four disks over $t=6,8$ are then excluded. The remaining five disks are exactly those containing the five displayed rational points.
+
+Under the same rank-two hypothesis the logarithms of $A,B$ span the rational Mordell--Weil logarithm space. The two independent reduced normalized rows above give an integral primitive annihilator reducing to (\ref{annih}). It has no zero at any of the retained finite points (indeed $1+t^2$ has no zero over $\F_{11}$, and their ordinates are units). At infinity use $s=t^3/w$. From $w^2=-6t^7+O(t^6)$ we have $t\sim-1/(6s^2)$; the differential $t^2dt/(2w)$ has leading term $-ds$, a unit there too. The usual good-reduction Coleman disk argument \cite{coleman} gives at most one zero in each of these rational residue disks for the integral of a primitive differential with unit first coefficient. To see the valuation comparison, write its integral around the known point as $c_0z+\sum_{n\ge2}c_{n-1}z^n/n$, where $c_0$ is a unit and the other coefficients of the differential are integral. For $z\in11\Z_{11}\setminus\{0\}$ every term with $n\ge2$ has strictly larger valuation than the first. Since differences of rational points are annihilated by the integral, no other rational point can occur in such a disk.
+
+Consequently the rank-two and descent-character interpretations would establish exactly (\ref{known}) as the complete point list. The paper's verified result is the explicit arithmetic (maximal order, class relations, four-mask filter, and logarithms); the global point-list conclusion is conditional on the indicated local Selmer and Kummer proofs. In particular the prior complete pure-cubic-field claim, which also uses other pencils and an effective height input, is not certified by these computations alone.
+
+\section{Reproduction and provenance}
+The companion directory \texttt{genus-three-data} contains the original exact-arithmetic \texttt{rank.py} and \texttt{log11.py}, a separate branch-polynomial check extracted from the shared level-check script, their output logs, \texttt{class-relations.json}, and a dependency specification. The computations use Python 3 and SymPy 1.14.0, with no remote data. Run the three checkers in that directory. The integral basis and generators, local matrices, recurrence, and numerical results are specified here so that an independent implementation does not depend on interpreting the earlier Markdown supplement. The machine-readable relations retain the original zero-based prime-ideal numbering and one-based vector indices.
+
+\paragraph{AI disclosure.} The original derivations, computations, independent replay, and preparation of this manuscript involved substantial AI work. The manuscript is an explicitly scoped recovery of the supplied mathematical record. It is not a peer-reviewed proof of the conditional global claims, and no assertion of originality or priority is made.
+
+\begin{thebibliography}{9}
+\bibitem{stoll} M. Stoll, \emph{Implementing 2-descent for Jacobians of hyperelliptic curves}, Acta Arith. 98 (2001), 245--277. \url{https://doi.org/10.4064/aa98-3-4}.
+\bibitem{coleman} R. F. Coleman, \emph{Effective Chabauty}, Duke Math. J. 52 (1985), 765--770. See also the original extract's good-reduction method reference, \url{https://arxiv.org/abs/1910.12755}.
+\bibitem{discriminants} Rawson, \emph{Cyclic cubic points on higher genus curves} (2025), \url{https://doi.org/10.1112/jlms.70288}. The general method is prior work, not a contribution of this arithmetic note.
+\bibitem{source} Original dated research extract, \texttt{curves-source.txt}, ``Closing the pure cubic case on $C_6$''; exact replay archive \texttt{certificate-supplement.zip}, 11 December 2026. The relevant reproducible inputs are included with the present note.
+\end{thebibliography}
+\end{document}

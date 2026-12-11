@@ -1,5 +1,7 @@
 # Cubic Points
 
+**Genus-three descent and 11-adic certificates.** The paper gives the septic field, 62 independent relation rows, dyadic filter and two logarithm calculations. It states the remaining local descent hypotheses needed for the global point-list argument. [Read the PDF](genus-three-descent-and-11-adic-certificates.pdf) · [LaTeX](genus-three-descent-and-11-adic-certificates.tex).
+
 Two manuscripts examine points on distinct sextic curves over cubic number fields.
 
 - [Cubic points on the Fermat sextic](fermat.pdf) ([TeX](fermat.tex)). The argument uses nine maps to rank-zero elliptic curves, a finite-field sieve and a lifting argument to obtain the four coordinate points on the projective Fermat sextic over any cubic number field. The proof is a preprint. Its finite-field calculation can be checked separately.
