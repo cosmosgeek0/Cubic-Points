@@ -7,4 +7,6 @@ Two manuscripts examine points on distinct sextic curves over cubic number field
 
 [Exact arithmetic checker](check.py) · [Expected output](checked-output.txt). Run the checker with Python 3 and SymPy. The checker covers the finite calculations described in its output. The geometric lifting argument and global descent require separate mathematical review.
 
+[Genus-three descent supplement](genus-three-descent.md). The later replay includes all 62 independent parity relations and both 11-adic addition chains. It identifies the local assumptions needed to interpret the results as a proof of a complete point list.
+
 Correspondence: admin@cosmosgeek.org · b321014@iiit-bh.ac.in. The manuscripts disclose the role of AI in the research and drafting.
