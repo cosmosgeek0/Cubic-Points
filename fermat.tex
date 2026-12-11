@@ -1,0 +1,31 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,hyperref,geometry}\geometry{margin=1in}
+\title{A symmetric-power certificate for cubic points on the Fermat sextic}
+\author{\texttt{admin@cosmosgeek.org}\\\texttt{b321014@iiit-bh.ac.in}}
+\date{11 December 2026}
+\begin{document}\maketitle
+\noindent Recovery note. Substantial AI work was involved in the original derivation and this review. No priority claim is made. The finite polynomial certificate was rerun; the elliptic rank-zero inputs are standard database results, not recomputed here.
+\section{Statement}
+For every cubic number field $K$, the smooth plane curve $X^6+Y^6=Z^6$ has only $(\pm1:0:1)$ and $(0:\pm1:1)$ over $K$.
+\section{Elliptic maps}
+Write $x=X/Z,y=Y/Z$, and $E_a:v^2=u^3+a$. Use the four maps
+\[
+ (y^2/x^2,1/x^3),\quad(-x^2,y^3),\quad
+ (1/x^2,y^3/x^3),\quad(y^4/x^2,x^3+x^{-3})
+\]
+with targets $E_1,E_1,E_{-1},E_4$, and their four swaps. A ninth map is $(x^2:y^2:1)$ to the Fermat cubic with origin $(1:-1:0)$. The equations verify the maps, which extend by properness. All targets have rank zero over $\mathbb Q$ (Cremona/LMFDB 36a4, 144a3, 108a2 and 27a3, up to isomorphism or isogeny). In particular $E_1(\mathbb Q)=\{O,(-1,0),(0,\pm1),(2,\pm3)\}$. Each rational effective divisor of degree three has torsion sums in these nine groups.
+\section{Reduction at seven}
+All points over $\mathbb F_7$ and $\mathbb F_{49}$ have a zero coordinate: in the latter field nonzero sixth powers belong to the group of order eight. If $A+B=1$ for two such powers, seventh powers give $A^{-1}+B^{-1}=1$, so $AB=1$ and $A^2-A+1=0$, impossible in that group. This argument applies to noncuspidal affine points, which are all that need exclusion.
+
+For a noncuspidal degree-three orbit over $\mathbb F_{343}$ put $u=(x/y)^2$. The two first maps (including the swap) give $E_1$ coordinates $u,u^{-1}$. The 2-isogeny descent character associated to $(5,0)$ on $E_1$ is the squareclass of the first coordinate minus 5, with the usual extension at the root and infinity. It is trivial on the reduction of the six rational points listed above. The character of a trace is the norm of the character; over an odd-degree finite extension this retains its quadratic sign. Neither $u$ nor $u^{-1}$ is 5 because $5^3=-1$ and $1+u^3=1/y^6$. Thus $u,u-5,1-5u$ must be nonzero squares and $1+u^3$ a sixth power. In $\mathbb F_7[U]$ take successive monic gcds starting from $U^{171}-1$ with
+\[
+ (1+U^3)^{57}-1,\quad (U-5)^{171}-1,\quad (1-5U)^{171}-1.
+\]
+Their degrees are $21,7,0$; the second is $U^7+4U^6+2U^4+3U^3+5U+5$. The accompanying Python checker reproduces this. Every surviving rational degree-three divisor therefore reduces to cusps, including when its reduction is not reduced.
+\section{Uniqueness of lifts}
+The nine pulled-back invariant differentials, in units of $dx/y^5$, span the monomials $x,y,x^2,xy,y^2,x^3,x^2y,xy^2,y^3$ modulo seven, by differentiation. By plane adjunction these are the canonical cubics vanishing at $(0:0:1)$, outside the curve. For any effective length-three divisor on the geometric special fiber, choose a chart and a linear projection separating its support and this extra point, and unramified at the divisor support. Cubic interpolation then prescribes arbitrary jets on the divisor and an independent value at the extra point. Hence these differentials restrict surjectively to the divisor. The nine sum maps on the third symmetric power are unramified there (cotangent map given by restriction).
+
+Every cusp-supported residue divisor has a unique cusp-supported lift over $\mathbb Q_7$, since the coordinate roots of unity have orders dividing twelve and lift uniquely. The nine sums of this lift are torsion: tangent lines cut six times a cusp, so cusp differences are torsion in the Jacobian, and a rational cusp maps to torsion on every target. A rational divisor with the same reduction has the same sums, since the good-reduction kernel of each elliptic curve over $\mathbb Q_7$ is torsion-free. Unramifiedness gives uniqueness on the residue disk (equivalently use an invertible three-by-three minor and formal inverse functions). Thus the original divisor is cusp-supported. A cubic point gives such a rational orbit divisor. A cubic field has a real embedding, so its only roots of unity are $\pm1$; the four listed cusps exhaust its points. The conclusion also applies to exponents divisible by six by taking powers.
+\section{Literature and scope}
+Khawaja, \emph{Primitive points on some low degree Fermat curves}, arXiv:2603.15065, Theorem 2, assumes equality of elliptic Mordell--Weil groups over the input primitive field and over $\mathbb Q$. That hypothesis is not needed here. The hyperelliptic curve in that paper is $y^2=1-4x^6$, not $y^2=x^6-1$. Older low-degree classifications include Gross--Rohrlich (1978) for prime exponents and Klassen--Tzermias (1997), DOI 10.4064/AA-82-4-393-401, for the quintic. They do not establish the sextic assertion in the sources inspected. An exhaustive priority search has not been completed. The elliptic quotient method is standard; the explicit two-character gcd and symmetric-power lifting certificate are the reusable content.
+\end{document}

@@ -1,0 +1,15 @@
+\documentclass[11pt]{article}\usepackage{amsmath,amssymb,geometry}\geometry{margin=1in}
+\title{An explicit pure-cubic point and a partial sign-curve certificate}\author{\texttt{admin@cosmosgeek.org}\\\texttt{b321014@iiit-bh.ac.in}}\date{11 December 2026}
+\begin{document}\maketitle
+Substantial AI work was involved. This is a data note, not a complete classification or a novelty claim.
+\section{Verified point and field obstruction}
+For $a^3=17$ put $x=-(1+5a+a^2)/12$ and $y=-(105+57a+9a^2)/64$. Exact reduction modulo $a^3-17$ verifies $x^6-y^2=1$ and $y+x^3=4(x-1)+1$. Both coordinates are nonrational; independent sign changes give four points. Their norms are $-5/4$ and $-27/4$, respectively. Neither is a rational cube. In particular the map from the Fermat sextic to this genus-two curve given by $(X/Z,Y/Z)\mapsto (Z/X,(Y/X)^3)$ cannot lift this point over the same cubic field. This is an explicit obstruction, not a statement about all correspondences.
+\section{Sign-curve data}
+The pencil $t=(y+x^3-1)/(x-1)$ has residual cubic
+\[ -2tx^3-2x^2+(t^2-2)x-t^2+2t-2.\]
+Its sign curve for pure cubic fields is $w^2=-3F(t)$, where
+\[F=2t^7-27t^6+78t^5-179t^4+240t^3-192t^2+72t-12.\]
+The known points are infinity, $(0,\pm6),(4,\pm306)$. The finite residue coordinates at 11 are $0,4,6,8$. The factor $t^2+9t+4$ takes values $4,1,6,8$ there, the last two nonsquares. These computations were rerun. The original descent asserts that the two known divisor classes generate an odd-index subgroup and that the annihilating differential reduces to $(1+t^2)dt/(2w)$. If those assertions hold, the quadratic descent character excludes the last two residue coordinates and the differential is nonzero on the remaining disks, including infinity. Coleman integration then gives at most one rational point per remaining disk. Neither the global descent nor the formal logarithm addition chains were independently rerun in this review. The claimed full point list is therefore withheld. The separate rational-parameter family $x^3=(t^2+1)/(2t), y=(t^2-1)/(2t)$ also requires a field-specific effective height bound to become a terminating list.
+\section{Scope and references}
+Rawson, \emph{Cyclic cubic points on higher genus curves}, DOI 10.1112/jlms.70288 (2025), gives the general discriminant-curve framework. Khawaja, arXiv:2603.15065, uses a different hyperelliptic sextic. No priority is asserted for the explicit point. A geometric transfer alone does not preserve the field of a lift. For an actual $\mu_3$-torsor over $\mathbb Q$ with a map to the genus-two curve, the finite set of pure cubic lift fields can be bounded by spreading out and Kummer theory; the full point-list transfer still depends on the unverified completeness assertion. Arbitrary degree-three covers need not be $\mu_3$-torsors.
+\end{document}
